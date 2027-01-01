@@ -1,28 +1,35 @@
-# Windows desktop prototype
+# Vice City Trainer — Windows desktop companion
 
-This folder contains a native Windows Presentation Foundation (WPF) shell for the Vice City Trainer concept.
+This project contains a native Windows WPF desktop companion with local profile, vehicle preset, loadout, world preference and location bookmark management.
 
-## Requirements
+## Build on Windows
 
-- Windows 10 or Windows 11
-- .NET 8 SDK
-
-## Run
-
-From PowerShell in this directory:
+1. Install the .NET 8 SDK.
+2. Clone this repository.
+3. Open PowerShell in the repository root and run:
 
 ```powershell
-dotnet run --project .\ViceCityTrainer\ViceCityTrainer.csproj
+dotnet publish .\windows\ViceCityTrainer\ViceCityTrainer.csproj -c Release -r win-x64 --self-contained true -o .\artifacts\ViceCityTrainer
 ```
 
-To publish a self-contained Windows x64 build:
+The executable will be `artifacts\ViceCityTrainer\ViceCityTrainer.exe`.
 
-```powershell
-dotnet publish .\ViceCityTrainer\ViceCityTrainer.csproj -c Release -r win-x64 --self-contained true
-```
+## Automated build
 
-The published application will be under `ViceCityTrainer\bin\Release\net8.0-windows\win-x64\publish\`.
+GitHub Actions builds the Windows x64 application on pushes affecting the `windows/` folder. Open the repository's **Actions** tab, select the successful workflow run, and download the `ViceCityTrainer-win-x64` artifact.
 
-## Important
+## What works now
 
-This is a desktop UI prototype only. It has no GTA 6 integration, game-memory access, injection, anti-cheat bypass, or proprietary game assets. A real game adapter can only be considered if an official or otherwise supported and documented modding interface becomes available.
+- Desktop navigation across all sections
+- Local profile name and notes
+- Vehicle preset selection and persistence
+- Sample loadout and ammo-count storage
+- Weather and hour preference storage
+- Add/remove named location bookmarks
+- Settings saved as JSON under the current Windows user's Local AppData folder
+- Ctrl+S save shortcut (configurable)
+- Open settings folder and reset local data
+
+## Important limitations
+
+This is a local desktop companion, not a live GTA 6 trainer. It does not attach to a game process, modify game memory, inject code, bypass anti-cheat, spawn vehicles or weapons, teleport a character, or change gameplay. Those features require a legitimate, supported and documented game modding interface. No compatibility with GTA 6 is claimed.
