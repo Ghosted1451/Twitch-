@@ -1,6 +1,6 @@
-# Vice City Trainer — Windows desktop companion
+# Vice City Trainer — Windows PC companion
 
-This project contains a native Windows WPF desktop companion with local profile, vehicle preset, loadout, world preference and location bookmark management.
+This is a native Windows WPF desktop app intended to accompany a **locally installed PC edition** of GTA 6 Story Mode. It is not a trainer for Xbox Cloud Gaming, Remote Play, or an Xbox console.
 
 ## Build on Windows
 
@@ -14,22 +14,20 @@ dotnet publish .\windows\ViceCityTrainer\ViceCityTrainer.csproj -c Release -r wi
 
 The executable will be `artifacts\ViceCityTrainer\ViceCityTrainer.exe`.
 
-## Automated build
+## Current features
 
-GitHub Actions builds the Windows x64 application on pushes affecting the `windows/` folder. Open the repository's **Actions** tab, select the successful workflow run, and download the `ViceCityTrainer-win-x64` artifact.
-
-## What works now
-
-- Desktop navigation across all sections
-- Local profile name and notes
-- Vehicle preset selection and persistence
-- Sample loadout and ammo-count storage
-- Weather and hour preference storage
-- Add/remove named location bookmarks
-- Settings saved as JSON under the current Windows user's Local AppData folder
-- Ctrl+S save shortcut (configurable)
-- Open settings folder and reset local data
+- Windows desktop navigation and local JSON settings
+- Player profile name and notes
+- Vehicle build presets and customisation notes
+- Loadout, weather and time preference presets
+- Named location bookmarks
+- Native PC setup: launcher selection, preferred input and optional install-folder note
+- Console profile page retained for companion configuration only
 
 ## Important limitations
 
-This is a local desktop companion, not a live GTA 6 trainer. It does not attach to a game process, modify game memory, inject code, bypass anti-cheat, spawn vehicles or weapons, teleport a character, or change gameplay. Those features require a legitimate, supported and documented game modding interface. No compatibility with GTA 6 is claimed.
+The Native PC Setup page only stores configuration. The app does not currently detect, attach to, inject into, or modify GTA 6. God mode, vehicle spawning/upgrades, weapon spawning, weather/time changes and teleportation are not implemented as live gameplay features. A legitimate, documented and verified GTA 6 Story Mode modding interface is required before those features can be connected. No GTA 5 mod-loader compatibility is assumed.
+
+## Automated build
+
+GitHub Actions is configured to build the Windows x64 application. Download an artifact only from a successful workflow run in the repository's Actions tab.
