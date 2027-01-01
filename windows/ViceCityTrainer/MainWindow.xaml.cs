@@ -244,6 +244,43 @@ public partial class MainWindow : Window
         ContentHost.Children.Add(features);
     }
 
+    private void BuildPcSetup()
+    {
+        var p = Panel("Native Windows PC setup", "Configure the desktop companion for a future supported PC Story Mode release.");
+        var s = (StackPanel)p.Child;
+        var store = new ComboBox { MinWidth = 250, Padding = new Thickness(7), Background = Brush("#091421"), Foreground = Brush("#EDF5FF"), ItemsSource = new[] { "Rockstar Games Launcher", "Steam", "Epic Games", "Other / not sure" }, SelectedItem = _settings.PcStore };
+        var input = new ComboBox { MinWidth = 250, Padding = new Thickness(7), Background = Brush("#091421"), Foreground = Brush("#EDF5FF"), ItemsSource = new[] { "Keyboard and mouse", "Xbox controller", "PlayStation controller", "Mixed input" }, SelectedItem = _settings.PcInputMode };
+        var path = Input(_settings.GameInstallPath, "Optional local game installation folder");
+        s.Children.Add(Text("PC game launcher")); s.Children.Add(store);
+        s.Children.Add(Text("Preferred controls")); s.Children.Add(input);
+        s.Children.Add(Text("Game installation folder (optional)")); s.Children.Add(path);
+        s.Children.Add(Action("Save PC setup", (_, _) =>
+        {
+            _settings.PcStore = store.SelectedItem?.ToString() ?? "Other / not sure";
+            _settings.PcInputMode = input.SelectedItem?.ToString() ?? "Keyboard and mouse";
+            _settings.GameInstallPath = path.Text.Trim();
+            SaveSettings();
+            ShowPage("PC");
+        }));
+        ContentHost.Children.Add(p);
+
+        var status = Panel("Game connection", "No native PC game integration is active.");
+        var details = (StackPanel)status.Child;
+        details.Children.Add(Text("This setup page does not attach to, inject into, or modify a running game. A native PC release and a verified Story Mode modding interface are required before live trainer controls can be implemented.", 12));
+        details.Children.Add(Text("Launcher: " + _settings.PcStore));
+        details.Children.Add(Text("Input: " + _settings.PcInputMode));
+        details.Children.Add(Text("Install folder: " + (string.IsNullOrWhiteSpace(_settings.GameInstallPath) ? "Not set" : _settings.GameInstallPath)));
+        ContentHost.Children.Add(status);
+
+        var planned = Panel("Planned Story Mode controls", "These are planned features, not currently working cheats.");
+        var features = (StackPanel)planned.Child;
+        features.Children.Add(Text("• Player: health, armour, stamina and wanted level"));
+        features.Children.Add(Text("• Vehicles: spawn, repair, upgrade and save presets"));
+        features.Children.Add(Text("• Weapons: loadouts and ammunition"));
+        features.Children.Add(Text("• World: weather, time and teleport bookmarks"));
+        ContentHost.Children.Add(planned);
+    }
+
     private void BuildSettings()
     {
         var p = Panel("Application settings", "Manage local settings and keyboard shortcuts.");
