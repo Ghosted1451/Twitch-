@@ -16,7 +16,7 @@ public partial class MainWindow : Window
     {
         InitializeComponent();
         LoadSettings();
-        ShowPage("Dashboard");
+        ShowPage(_settings.StartPage);
     }
 
     private void LoadSettings()
@@ -35,7 +35,7 @@ public partial class MainWindow : Window
         {
             Directory.CreateDirectory(Path.GetDirectoryName(_settingsPath)!);
             File.WriteAllText(_settingsPath, JsonSerializer.Serialize(_settings, new JsonSerializerOptions { WriteIndented = true }));
-            StatusText.Text = "Saved locally • " + DateTime.Now.ToString("HH:mm:ss");
+            StatusText.Text = _settings.ShowSaveTimestamp ? "Saved locally • " + DateTime.Now.ToString("HH:mm:ss") : "Saved locally";
         }
         catch (Exception ex) { StatusText.Text = "Save failed: " + ex.Message; }
     }
@@ -286,10 +286,29 @@ public partial class MainWindow : Window
         var p = Panel("Application settings", "Manage local settings and keyboard shortcuts.");
         var s = (StackPanel)p.Child;
         var shortcut = new CheckBox { Content = "Enable Ctrl+S to save local settings", IsChecked = _settings.SaveShortcut, Margin = new Thickness(0,8,0,12) };
+        var startPage = new ComboBox { MinWidth = 250, Padding = new Thickness(7), Background = Brush("#091421"), Foreground = Brush("#EDF5FF"), ItemsSource = new[] { "Dashboard", "Player", "Vehicles", "Loadout", "World", "Teleport", "PC", "Console", "Settings" }, SelectedItem = _settings.StartPage };
+        var confirmReset = new CheckBox { Content = "Ask for confirmation before resetting presets", IsChecked = _settings.ConfirmReset, Margin = new Thickness(0,8,0,12) };
+        var showStatus = new CheckBox { Content = "Show save timestamp in status bar", IsChecked = _settings.ShowSaveTimestamp, Margin = new Thickness(0,8,0,12) };
+        s.Children.Add(Text("Startup page")); s.Children.Add(startPage);
         s.Children.Add(shortcut);
-        s.Children.Add(Action("Save preferences", (_,_) => { _settings.SaveShortcut = shortcut.IsChecked == true; SaveSettings(); }));
+        s.Children.Add(confirmReset);
+        s.Children.Add(showStatus);
+        s.Children.Add(Action("Save preferences", (_,_) => {
+            _settings.SaveShortcut = shortcut.IsChecked == true;
+            _settings.StartPage = startPage.SelectedItem?.ToString() ?? "Dashboard";
+            _settings.ConfirmReset = confirmReset.IsChecked == true;
+            _settings.ShowSaveTimestamp = showStatus.IsChecked == true;
+            SaveSettings();
+            StatusText.Text = "Preferences saved locally.";
+        }));
         s.Children.Add(Action("Open settings folder", (_,_) => { Directory.CreateDirectory(Path.GetDirectoryName(_settingsPath)!); System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo("explorer.exe", Path.GetDirectoryName(_settingsPath)!) { UseShellExecute = true }); }));
-        s.Children.Add(Action("Reset local settings", (_,_) => { if (MessageBox.Show("Reset all saved local presets?", "Confirm reset", MessageBoxButton.YesNo, MessageBoxImage.Warning) == MessageBoxResult.Yes) { _settings = new(); SaveSettings(); ShowPage("Settings"); } }));
+        s.Children.Add(Action("Reset local settings", (_,_) => {
+            if (!_settings.ConfirmReset || MessageBox.Show("Reset all saved local presets and preferences?", "Confirm reset", MessageBoxButton.YesNo, MessageBoxImage.Warning) == MessageBoxResult.Yes) {
+                _settings = new();
+                SaveSettings();
+                ShowPage("Settings");
+            }
+        }));
         ContentHost.Children.Add(p);
         ContentHost.Children.Add(Panel("Storage location", _settingsPath));
     }
@@ -324,5 +343,5 @@ public sealed class AppSettings
     public string Weather { get; set; } = "Clear";
     public int Hour { get; set; } = 12;
     public List<string> Bookmarks { get; set; } = new();
-    public bool SaveShortcut { get; set; } = true;
+    public bool SaveShortcut { get; set; } = true;\n    public string StartPage { get; set; } = "Dashboard";\n    public bool ConfirmReset { get; set; } = true;\n    public bool ShowSaveTimestamp { get; set; } = true;
 }
