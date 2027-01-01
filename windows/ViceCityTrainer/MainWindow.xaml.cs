@@ -111,14 +111,56 @@ public partial class MainWindow : Window
 
     private void BuildVehicles()
     {
-        var p = Panel("Vehicle presets", "Save a preferred vehicle concept for your own notes.");
+        var p = Panel("Vehicle mod shop", "Build and save a custom vehicle setup locally. Changes are not applied to GTA 6.");
         var s = (StackPanel)p.Child;
-        var select = new ComboBox { MinWidth = 250, Padding = new Thickness(7), Background = Brush("#091421"), Foreground = Brush("#EDF5FF"), ItemsSource = new[] { "Street Coupe", "Off-Road 4x4", "Sport Bike", "Luxury Sedan", "Classic Muscle", "Custom" }, SelectedItem = _settings.VehiclePreset };
-        s.Children.Add(Text("Preferred vehicle preset")); s.Children.Add(select);
-        s.Children.Add(Action("Save vehicle preset", (_,_) => { _settings.VehiclePreset = select.SelectedItem?.ToString() ?? "Street Coupe"; SaveSettings(); ShowPage("Vehicles"); }));
+
+        var model = new ComboBox { MinWidth = 250, Padding = new Thickness(7), Background = Brush("#091421"), Foreground = Brush("#EDF5FF"), ItemsSource = new[] { "Street Coupe", "Sports Car", "Supercar", "Off-Road 4x4", "Muscle Car", "Luxury Sedan", "Motorcycle", "Custom" }, SelectedItem = _settings.VehiclePreset };
+        var primary = Input(_settings.PrimaryPaint, "Example: Metallic midnight blue");
+        var secondary = Input(_settings.SecondaryPaint, "Example: Gloss black");
+        var wheels = new ComboBox { MinWidth = 250, Padding = new Thickness(7), Background = Brush("#091421"), Foreground = Brush("#EDF5FF"), ItemsSource = new[] { "Sport", "Street", "Track", "Off-road", "Classic", "Luxury" }, SelectedItem = _settings.WheelStyle };
+        var tint = new ComboBox { MinWidth = 250, Padding = new Thickness(7), Background = Brush("#091421"), Foreground = Brush("#EDF5FF"), ItemsSource = new[] { "None", "Light", "Dark", "Limo" }, SelectedItem = _settings.WindowTint };
+        var plate = Input(_settings.PlateText, "Custom plate text (local note)");
+        var engine = new ComboBox { MinWidth = 250, Padding = new Thickness(7), Background = Brush("#091421"), Foreground = Brush("#EDF5FF"), ItemsSource = new[] { "Stock", "Street", "Sport", "Race" }, SelectedItem = _settings.EngineUpgrade };
+        var brakes = new ComboBox { MinWidth = 250, Padding = new Thickness(7), Background = Brush("#091421"), Foreground = Brush("#EDF5FF"), ItemsSource = new[] { "Stock", "Street", "Sport", "Race" }, SelectedItem = _settings.BrakeUpgrade };
+        var suspension = new ComboBox { MinWidth = 250, Padding = new Thickness(7), Background = Brush("#091421"), Foreground = Brush("#EDF5FF"), ItemsSource = new[] { "Stock", "Street", "Sport", "Competition", "Low stance" }, SelectedItem = _settings.Suspension };
+        var turbo = new CheckBox { Content = "Turbo upgrade selected", IsChecked = _settings.Turbo, Margin = new Thickness(0,8,0,12) };
+
+        s.Children.Add(Text("Vehicle class / preset")); s.Children.Add(model);
+        s.Children.Add(Text("Primary paint colour")); s.Children.Add(primary);
+        s.Children.Add(Text("Secondary paint colour")); s.Children.Add(secondary);
+        s.Children.Add(Text("Wheel style")); s.Children.Add(wheels);
+        s.Children.Add(Text("Window tint")); s.Children.Add(tint);
+        s.Children.Add(Text("Number plate concept")); s.Children.Add(plate);
+        s.Children.Add(Text("Engine upgrade")); s.Children.Add(engine);
+        s.Children.Add(Text("Brake upgrade")); s.Children.Add(brakes);
+        s.Children.Add(Text("Suspension setup")); s.Children.Add(suspension);
+        s.Children.Add(turbo);
+        s.Children.Add(Action("Save custom build", (_,_) =>
+        {
+            _settings.VehiclePreset = model.SelectedItem?.ToString() ?? "Street Coupe";
+            _settings.PrimaryPaint = primary.Text.Trim();
+            _settings.SecondaryPaint = secondary.Text.Trim();
+            _settings.WheelStyle = wheels.SelectedItem?.ToString() ?? "Sport";
+            _settings.WindowTint = tint.SelectedItem?.ToString() ?? "None";
+            _settings.PlateText = plate.Text.Trim();
+            _settings.EngineUpgrade = engine.SelectedItem?.ToString() ?? "Stock";
+            _settings.BrakeUpgrade = brakes.SelectedItem?.ToString() ?? "Stock";
+            _settings.Suspension = suspension.SelectedItem?.ToString() ?? "Stock";
+            _settings.Turbo = turbo.IsChecked == true;
+            SaveSettings();
+            ShowPage("Vehicles");
+        }));
         ContentHost.Children.Add(p);
-        var note = Panel("Game integration", "Vehicle spawning and modification are not available.");
-        ((StackPanel)note.Child).Children.Add(Text("This section saves your preferred preset locally. It does not spawn, modify or access game vehicles.", 12));
+
+        var preview = Panel("Saved build summary", "Your currently saved local customisation preset.");
+        var summary = (StackPanel)preview.Child;
+        summary.Children.Add(Text($"{_settings.VehiclePreset} • {_settings.PrimaryPaint} / {_settings.SecondaryPaint}"));
+        summary.Children.Add(Text($"Wheels: {_settings.WheelStyle} • Tint: {_settings.WindowTint} • Plate: {_settings.PlateText}"));
+        summary.Children.Add(Text($"Engine: {_settings.EngineUpgrade} • Brakes: {_settings.BrakeUpgrade} • Suspension: {_settings.Suspension} • Turbo: {(_settings.Turbo ? "Yes" : "No")}"));
+        ContentHost.Children.Add(preview);
+
+        var note = Panel("Game integration", "Saved custom builds are design presets only.");
+        ((StackPanel)note.Child).Children.Add(Text("Vehicle spawning, paint, wheels, tint and performance upgrades will only affect the game after a compatible GTA 6 Story Mode modding interface is available and verified.", 12));
         ContentHost.Children.Add(note);
     }
 
@@ -193,6 +235,15 @@ public sealed class AppSettings
     public string PlayerName { get; set; } = "Player 01";
     public string PlayerNote { get; set; } = "";
     public string VehiclePreset { get; set; } = "Street Coupe";
+    public string PrimaryPaint { get; set; } = "Metallic midnight blue";
+    public string SecondaryPaint { get; set; } = "Gloss black";
+    public string WheelStyle { get; set; } = "Sport";
+    public string WindowTint { get; set; } = "Dark";
+    public string PlateText { get; set; } = "VICECITY";
+    public string EngineUpgrade { get; set; } = "Sport";
+    public string BrakeUpgrade { get; set; } = "Sport";
+    public string Suspension { get; set; } = "Sport";
+    public bool Turbo { get; set; } = false;
     public string Weapon { get; set; } = "Unarmed";
     public int Ammo { get; set; } = 60;
     public string Weather { get; set; } = "Clear";
