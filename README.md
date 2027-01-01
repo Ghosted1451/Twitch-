@@ -1,20 +1,21 @@
-# Vice City Trainer — GTA 6-inspired UI prototype
+# Vice City Trainer — Windows PC Story Mode companion
 
-A standalone, browser-based trainer-menu prototype inspired by a modern open-world game. It does **not** hook into GTA 6, modify game memory, bypass anti-cheat, or claim compatibility with the unreleased game's internal APIs.
-
-## Preview
-
-Open `index.html` in a modern browser. The responsive interface includes player controls, vehicle presets, loadout mock controls, world settings, teleport bookmarks, and local settings persistence.
+A Windows desktop companion prototype for a **native PC installation** of GTA 6 Story Mode. It is not intended for Xbox Cloud Gaming, Remote Play, or the Xbox console edition.
 
 ## Current status
 
-This is a front-end concept/prototype. Buttons update the demo UI only; they do not affect any game.
+The WPF app includes local player, vehicle build, loadout, world preference and location bookmark presets, plus a Native PC Setup page for choosing a PC launcher, input device and optional install-folder note.
 
-## Files
+**Important:** this is not yet a working in-game trainer. It does not attach to the game, inject code, read or write game memory, spawn vehicles or weapons, teleport the player, or change gameplay. A verified and legitimate GTA 6 Story Mode modding interface is required before those features can be implemented. Do not assume that GTA 5 trainer/mod-loader support works with GTA 6.
 
-- `index.html` — complete trainer dashboard and interactions
-- `README.md` — project overview and run instructions
+## Build
 
-## Run
+Install the .NET 8 SDK on Windows, then run:
 
-Open `index.html` locally. No build step or dependencies required.
+```powershell
+dotnet publish .\windows\ViceCityTrainer\ViceCityTrainer.csproj -c Release -r win-x64 --self-contained true -o .\artifacts\ViceCityTrainer
+```
+
+The executable will be `artifacts\ViceCityTrainer\ViceCityTrainer.exe`.
+
+See [Windows build notes](windows/README.md) for details.
