@@ -212,6 +212,37 @@ public partial class MainWindow : Window
         ContentHost.Children.Add(note);
     }
 
+    private void BuildConsoleSetup()
+    {
+        var p = Panel("Console companion setup", "Choose the console profile this companion is designed around.");
+        var s = (StackPanel)p.Child;
+        var platform = new ComboBox { MinWidth = 250, Padding = new Thickness(7), Background = Brush("#091421"), Foreground = Brush("#EDF5FF"), ItemsSource = new[] { "Xbox Series X", "Xbox Series S", "PlayStation 5" }, SelectedItem = _settings.ConsolePlatform };
+        var mode = new ComboBox { MinWidth = 250, Padding = new Thickness(7), Background = Brush("#091421"), Foreground = Brush("#EDF5FF"), ItemsSource = new[] { "Controller-friendly companion", "Phone companion profile", "Desktop keyboard and mouse" }, SelectedItem = _settings.ControlMode };
+        s.Children.Add(Text("Console")); s.Children.Add(platform);
+        s.Children.Add(Text("Companion control layout")); s.Children.Add(mode);
+        s.Children.Add(Action("Save console profile", (_,_) =>
+        {
+            _settings.ConsolePlatform = platform.SelectedItem?.ToString() ?? "Xbox Series X";
+            _settings.ControlMode = mode.SelectedItem?.ToString() ?? "Controller-friendly companion";
+            SaveSettings();
+            ShowPage("Console");
+        }));
+        ContentHost.Children.Add(p);
+        var limits = Panel("Connection status", "No supported GTA 6 console control interface is currently available.");
+        var ls = (StackPanel)limits.Child;
+        ls.Children.Add(Text("This profile configures the companion app only. It cannot pair with the console to inject game commands, install mods, or change GTA 6 Story Mode.", 12));
+        ls.Children.Add(Text("Console profile: " + _settings.ConsolePlatform, 13));
+        ls.Children.Add(Text("Layout: " + _settings.ControlMode, 13));
+        ContentHost.Children.Add(limits);
+        var features = Panel("Companion features", "Available locally in this app.");
+        var fs = (StackPanel)features.Child;
+        fs.Children.Add(Text("• Save vehicle build presets and customisation notes"));
+        fs.Children.Add(Text("• Save player, loadout and world preferences"));
+        fs.Children.Add(Text("• Keep named location bookmarks"));
+        fs.Children.Add(Text("• Choose a console-specific companion profile"));
+        ContentHost.Children.Add(features);
+    }
+
     private void BuildSettings()
     {
         var p = Panel("Application settings", "Manage local settings and keyboard shortcuts.");
