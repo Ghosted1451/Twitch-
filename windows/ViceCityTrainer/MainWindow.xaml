@@ -16,6 +16,7 @@
      <Button Content="⚡  Loadout" Tag="Loadout" Click="Navigate_Click"/>
      <Button Content="◷  World" Tag="World" Click="Navigate_Click"/>
      <Button Content="⌖  Teleport" Tag="Teleport" Click="Navigate_Click"/>
+     <Button Content="▣  Console Setup" Tag="Console" Click="Navigate_Click"/>
      <Button Content="⚙  Settings" Tag="Settings" Click="Navigate_Click"/>
     </StackPanel>
     <StackPanel DockPanel.Dock="Bottom" Margin="3,18">
@@ -27,7 +28,7 @@
   <Grid Grid.Column="1" Margin="28">
    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
    <DockPanel Grid.Row="0" Margin="0,0,0,16">
-    <StackPanel><TextBlock Text="SINGLE-PLAYER SANDBOX • DESKTOP" Foreground="#58DED8" FontSize="10" FontWeight="Bold"/><TextBlock x:Name="PageTitle" Text="Dashboard" FontSize="30" FontWeight="Bold" Margin="0,3"/></StackPanel>
+    <StackPanel><TextBlock Text="STORY MODE COMPANION • CONSOLE PROFILES" Foreground="#58DED8" FontSize="10" FontWeight="Bold"/><TextBlock x:Name="PageTitle" Text="Dashboard" FontSize="30" FontWeight="Bold" Margin="0,3"/></StackPanel>
     <Border DockPanel.Dock="Right" Background="#12283A" BorderBrush="#285174" BorderThickness="1" CornerRadius="15" Padding="12,6" VerticalAlignment="Center"><TextBlock Text="●  LOCAL MODE" Foreground="#9DD8C9" FontSize="10"/></Border>
    </DockPanel>
    <Border Grid.Row="1" Background="#102238" BorderBrush="#285174" BorderThickness="1" CornerRadius="9" Padding="11" Margin="0,0,0,14">
