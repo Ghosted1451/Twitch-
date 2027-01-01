@@ -59,6 +59,7 @@ public partial class MainWindow : Window
             case "World": BuildWorld(); break;
             case "Teleport": BuildTeleport(); break;
             case "Settings": BuildSettings(); break;
+            case "Console": BuildConsoleSetup(); break;
         }
     }
 
@@ -232,6 +233,8 @@ public partial class MainWindow : Window
 
 public sealed class AppSettings
 {
+    public string ConsolePlatform { get; set; } = "Xbox Series X";
+    public string ControlMode { get; set; } = "Controller-friendly companion";
     public string PlayerName { get; set; } = "Player 01";
     public string PlayerNote { get; set; } = "";
     public string VehiclePreset { get; set; } = "Street Coupe";
