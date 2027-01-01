@@ -1,0 +1,26 @@
+name: Build Windows desktop companion
+
+on:
+  push:
+    paths:
+      - "windows/**"
+      - ".github/workflows/windows-build.yml"
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up .NET 8
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+      - name: Publish Windows x64
+        run: dotnet publish windows/ViceCityTrainer/ViceCityTrainer.csproj -c Release -r win-x64 --self-contained true -o artifacts/ViceCityTrainer
+      - name: Upload application artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ViceCityTrainer-win-x64
+          path: artifacts/ViceCityTrainer/
+          if-no-files-found: error
