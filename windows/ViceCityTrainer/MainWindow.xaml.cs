@@ -60,6 +60,7 @@ public partial class MainWindow : Window
             case "Teleport": BuildTeleport(); break;
             case "Settings": BuildSettings(); break;
             case "Console": BuildConsoleSetup(); break;
+            case "PC": BuildPcSetup(); break;
         }
     }
 
@@ -264,6 +265,9 @@ public partial class MainWindow : Window
 
 public sealed class AppSettings
 {
+    public string PcStore { get; set; } = "Other / not sure";
+    public string PcInputMode { get; set; } = "Keyboard and mouse";
+    public string GameInstallPath { get; set; } = "";
     public string ConsolePlatform { get; set; } = "Xbox Series X";
     public string ControlMode { get; set; } = "Controller-friendly companion";
     public string PlayerName { get; set; } = "Player 01";
